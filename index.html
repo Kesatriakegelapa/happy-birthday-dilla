@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday Dila</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Dancing+Script:wght@600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Georgia,serif;}
+
+/* ── WATERMARK ── */
+#wm{
+  position:fixed;bottom:12px;left:0;right:0;
+  text-align:center;
+  font-family:'Dancing Script',cursive,Georgia,serif;
+  font-size:13px;color:rgba(255,255,255,0.22);
+  letter-spacing:2px;z-index:9999;pointer-events:none;
+}
+
+/* ── STAGE BASE ── */
+.pg{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  opacity:1;transition:opacity 0.6s ease;
+}
+.pg.off{opacity:0;pointer-events:none;}
+.pg.gone{display:none;}
+
+/* ══════════════════
+   PAGE 1 — BUTTON
+══════════════════ */
+#p1{background:#000;}
+
+.cap-btn{
+  border:2px solid rgba(255,255,255,0.75);
+  border-radius:60px;
+  background:transparent;
+  padding:16px 52px;
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+}
+.cap-btn span{
+  display:inline-block;
+  font-family:Georgia,serif;
+  font-size:18px;color:#fff;
+  letter-spacing:3px;
+  transition:transform 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.55s ease;
+}
+.cap-btn span.bye{transform:translateX(-160%);opacity:0;}
+.cap-btn:active{transform:scale(0.96);}
+
+/* ══════════════════
+   PAGE 2 — CAKE
+══════════════════ */
+#p2{background:#000;gap:18px;justify-content:center;padding:10px 0 20px;}
+
+/* 3D wrapper */
+.scene{
+  perspective:600px;
+  perspective-origin:50% 20%;
+}
+.cake3d{
+  transform-style:preserve-3d;
+  transform:rotateX(25deg);
+  animation:sway 5s ease-in-out infinite;
+}
+@keyframes sway{0%,100%{transform:rotateX(25deg) rotateY(-4deg);}50%{transform:rotateX(25deg) rotateY(4deg);}}
+
+.cake-wrap{position:relative;display:flex;flex-direction:column;align-items:center;}
+
+/* layers */
+.L{position:relative;display:flex;align-items:center;justify-content:center;border-radius:6px;overflow:hidden;}
+.L::after{content:'';position:absolute;top:0;left:5px;right:5px;height:6px;background:rgba(255,255,255,0.13);border-radius:4px;}
+
+.L3{width:150px;height:44px;background:linear-gradient(180deg,#f8c0d0,#e07090,#c05070);border-radius:6px 6px 4px 4px;box-shadow:0 5px 0 #903050,0 8px 16px rgba(0,0,0,0.5);}
+.L3::before{content:'🍓🍓';position:absolute;font-size:13px;letter-spacing:4px;top:50%;left:50%;transform:translate(-50%,-50%);}
+
+.L2{width:190px;height:54px;background:linear-gradient(180deg,#f0a0b8,#d06080,#b04060);box-shadow:0 6px 0 #8a2040,0 10px 18px rgba(0,0,0,0.5);}
+.L2::before{content:'🍓🍓🍓';position:absolute;font-size:14px;letter-spacing:5px;top:50%;left:50%;transform:translate(-50%,-50%);}
+
+.L1{width:230px;height:66px;background:linear-gradient(180deg,#e8748a,#c0415c,#a02040);border-radius:4px 4px 8px 8px;box-shadow:0 8px 0 #7a1030,0 14px 22px rgba(0,0,0,0.6);}
+.L1::before{content:'🍓🍓🍓🍓🍓';position:absolute;font-size:13px;letter-spacing:3px;top:50%;left:50%;transform:translate(-50%,-50%);}
+
+/* cream between layers */
+.cr{border-radius:50%;background:linear-gradient(180deg,#fff,#f8eaf0);box-shadow:0 2px 6px rgba(0,0,0,0.25);margin:-2px 0;z-index:2;position:relative;}
+.cr::before{content:'';position:absolute;top:-5px;left:0;right:0;height:10px;
+  background:radial-gradient(circle at 10% 50%,#fff 28%,transparent 28%),
+             radial-gradient(circle at 25% 50%,#fff 28%,transparent 28%),
+             radial-gradient(circle at 40% 50%,#fff 28%,transparent 28%),
+             radial-gradient(circle at 55% 50%,#fff 28%,transparent 28%),
+             radial-gradient(circle at 70% 50%,#fff 28%,transparent 28%),
+             radial-gradient(circle at 85% 50%,#fff 28%,transparent 28%);}
+.crt{width:158px;height:13px;}
+.crm{width:198px;height:13px;}
+.crb{width:238px;height:14px;}
+
+.plate{width:260px;height:14px;background:linear-gradient(180deg,#e8d5a3,#c4a96b,#9a7830);border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,0.6);margin-top:-2px;}
+
+/* ── candle ring ── */
+.cring{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:230px;height:230px;pointer-events:none;}
+.rc{position:absolute;display:flex;flex-direction:column;align-items:center;}
+
+.rfl{
+  width:8px;height:14px;
+  background:radial-gradient(ellipse at 50% 85%,#fff 0%,#ffe066 35%,#ff9933 72%,transparent 100%);
+  border-radius:50% 50% 24% 24%;
+  filter:drop-shadow(0 0 5px #ffe066) drop-shadow(0 0 9px #ff9933);
+  transform-origin:bottom center;
+  animation:flk 0.32s ease-in-out infinite alternate;
+  transition:opacity 0.35s,transform 0.35s;
+}
+.rfl.x{opacity:0;transform:scaleY(0);filter:none;}
+@keyframes flk{0%{transform:scaleX(1) scaleY(1) rotate(-4deg);}100%{transform:scaleX(0.75) scaleY(1.2) rotate(4deg);}}
+
+.rwk{width:2px;height:4px;background:#2a1500;border-radius:1px;}
+.rb{width:9px;height:26px;border-radius:3px 3px 2px 2px;position:relative;}
+.rb::after{content:'';position:absolute;left:2px;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.18);border-radius:1px;}
+.ra .rb{background:linear-gradient(#ff9db8,#c94b7b);}
+.rb2 .rb{background:linear-gradient(#ffda6b,#c4880e);}
+.rc2 .rb{background:linear-gradient(#b8a0f8,#6b21a8);}
+.rd .rb{background:linear-gradient(#80d8f0,#1a88d4);}
+.re .rb{background:linear-gradient(#a0f0b8,#24924f);}
+
+/* ── number 14 candle ── */
+.n14wrap{position:absolute;top:-62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:10;}
+.n14fls{display:flex;gap:10px;margin-bottom:2px;}
+.n14fl{
+  width:10px;height:20px;
+  background:radial-gradient(ellipse at 50% 85%,#fff 0%,#ffe066 30%,#ff9933 70%,transparent 100%);
+  border-radius:50% 50% 24% 24%;
+  filter:drop-shadow(0 0 7px #ffe066) drop-shadow(0 0 14px #ff9933);
+  transform-origin:bottom center;
+  animation:flk 0.38s ease-in-out infinite alternate;
+  transition:opacity 0.5s,transform 0.5s;
+}
+.n14fl.x{opacity:0;transform:scaleY(0);filter:none;}
+.n14txt{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:2rem;font-weight:700;color:#fff8ee;
+  text-shadow:0 0 10px #ffe066,0 0 25px #ff9933,0 0 50px #ff6600;
+  line-height:1;
+}
+
+/* text & button */
+.wish-lbl{
+  font-family:'Dancing Script',cursive,Georgia,serif;
+  color:rgba(255,255,255,0.82);font-size:clamp(15px,4.5vw,20px);
+  text-align:center;letter-spacing:1px;
+}
+.blow{
+  border:1.5px solid rgba(255,200,100,0.6);border-radius:50px;background:transparent;
+  padding:12px 38px;font-family:Georgia,serif;font-size:15px;
+  color:#ffd080;cursor:pointer;letter-spacing:3px;
+  transition:all 0.3s;
+}
+.blow:active{background:rgba(255,180,80,0.12);}
+.blow:disabled{opacity:0.25;cursor:default;}
+
+/* ══════════════════
+   PAGE 3 — DARK
+══════════════════ */
+#p3{background:#000;}
+.lamp{
+  border:1.5px solid rgba(255,255,100,0.55);border-radius:50px;background:transparent;
+  padding:14px 38px;font-family:Georgia,serif;font-size:15px;
+  color:#ffff88;cursor:pointer;letter-spacing:2px;
+  opacity:0;transition:opacity 0.4s;
+  box-shadow:0 0 30px rgba(255,255,80,0.08);
+}
+.lamp.vis{opacity:1;}
+.lamp:active{background:rgba(255,255,80,0.08);}
+
+/* ══════════════════
+   PAGE 4 — CARD+LETTER
+══════════════════ */
+#p4{
+  background:radial-gradient(ellipse at 30% 30%,#1a0828,#0a0010);
+  overflow:hidden;padding:0;justify-content:flex-start;align-items:flex-start;
+}
+
+.slider{
+  display:flex;width:200vw;height:100%;
+  transition:transform 0.65s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* CARD panel */
+.card-panel{
+  width:100vw;height:100vh;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px 60px;gap:14px;
+  background:radial-gradient(ellipse at 30% 20%,#220840,#0d0020);
+  overflow-y:auto;
+}
+.ctitle{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(28px,8vw,48px);font-weight:700;text-align:center;line-height:1.15;
+  background:linear-gradient(135deg,#f5c842,#ff9f6b,#f472b6,#a78bfa);
+  background-size:250%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:sh 4s linear infinite;
+}
+@keyframes sh{0%{background-position:0%}100%{background-position:250%}}
+.csub{
+  font-family:'Dancing Script',cursive,Georgia,serif;
+  font-size:clamp(16px,4.5vw,22px);color:rgba(255,255,255,0.7);text-align:center;
+}
+.cdiv{width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,66,0.6),transparent);}
+.cemoji{font-size:24px;letter-spacing:8px;}
+.cbody{
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;
+  color:rgba(255,248,238,0.8);font-size:clamp(14px,3.8vw,17px);
+  line-height:1.9;text-align:center;max-width:320px;
+}
+.swipe-hint{
+  font-family:Georgia,serif;font-size:11px;color:rgba(255,255,255,0.3);
+  letter-spacing:3px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-top:6px;
+  animation:hp 2s ease-in-out infinite;
+}
+@keyframes hp{0%,100%{opacity:0.25}50%{opacity:0.8}}
+.sarrow{animation:am 1.4s ease-in-out infinite;}
+@keyframes am{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+
+/* LETTER panel */
+.letter-panel{
+  width:100vw;height:100vh;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 18px 80px;
+  overflow-y:scroll;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(ellipse at 70% 80%,#1a1000,#050300);
+}
+.lcard{
+  max-width:460px;width:100%;
+  background:rgba(255,248,200,0.04);
+  border:1px solid rgba(245,200,66,0.18);
+  border-radius:14px;padding:24px 20px;
+  position:relative;
+}
+.lcard::before{
+  content:'';position:absolute;inset:-1px;border-radius:15px;
+  background:linear-gradient(135deg,rgba(245,200,66,0.18),transparent,rgba(244,114,182,0.15));
+  z-index:-1;pointer-events:none;
+}
+.lto{
+  font-family:'Dancing Script',cursive,Georgia,serif;
+  font-size:18px;color:rgba(245,200,66,0.85);display:block;margin-bottom:14px;
+}
+.lbody{
+  font-family:Georgia,serif;font-size:clamp(13px,3.5vw,16px);
+  line-height:2.05;color:rgba(255,248,238,0.88);text-align:left;
+}
+.lsign{
+  font-family:'Dancing Script',cursive,Georgia,serif;
+  font-size:18px;color:rgba(245,200,66,0.75);text-align:right;
+  display:block;margin-top:20px;
+}
+.ldeco{text-align:center;font-size:14px;letter-spacing:6px;color:rgba(245,200,66,0.35);margin:10px 0;}
+
+/* ── confetti ── */
+#burst{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden;}
+.bit{position:absolute;animation:bf 2.2s ease-out forwards;border-radius:2px;}
+@keyframes bf{
+  0%{transform:translateY(var(--y)) translateX(var(--x)) scale(0) rotate(0deg);opacity:1;}
+  70%{opacity:0.9;}
+  100%{transform:translateY(calc(var(--y)+380px)) translateX(calc(var(--x)+var(--sx))) scale(1.1) rotate(var(--r));opacity:0;}
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:rgba(245,200,66,0.2);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div id="burst"></div>
+<div id="wm">✦ dibuat dengan hati dan pikiran ✦</div>
+
+<!-- PAGE 1 -->
+<div class="pg" id="p1">
+  <button class="cap-btn" id="capBtn" onclick="start()">
+    <span id="capTxt">pencet ya :3</span>
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="pg gone off" id="p2">
+  <div class="scene">
+    <div class="cake3d">
+      <div class="cake-wrap" id="cakeWrap">
+        <!-- num 14 candle -->
+        <div class="n14wrap">
+          <div class="n14fls">
+            <div class="n14fl" id="nf0"></div>
+            <div class="n14fl" id="nf1"></div>
+          </div>
+          <div class="n14txt">14</div>
+        </div>
+        <!-- ring -->
+        <div class="cring" id="cring"></div>
+        <!-- layers -->
+        <div class="cr crt"></div>
+        <div class="L L3"></div>
+        <div class="cr crm"></div>
+        <div class="L L2"></div>
+        <div class="cr crb"></div>
+        <div class="L L1"></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+  </div>
+  <p class="wish-lbl">tutup mata dan make a wish 🌙</p>
+  <button class="blow" id="blowBtn" onclick="blow()">💨 tiup</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="pg gone off" id="p3">
+  <button class="lamp" id="lampBtn" onclick="lightOn()">💡 nyalain lampunya dulu</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="pg gone off" id="p4">
+  <div class="slider" id="slider">
+
+    <!-- CARD -->
+    <div class="card-panel">
+      <div class="ctitle">Happy Birthday<br>Dila! 🎂</div>
+      <div class="csub">selamat ulang tahun yang ke-14 ✨</div>
+      <div class="cdiv"></div>
+      <div class="cemoji">🎀 🌸 🎁</div>
+      <div class="cbody">
+        Semoga di hari yang spesial ini,<br>
+        semua kebaikan dunia memeluk kamu.<br>
+        Kamu layak dapat yang terbaik, Dila. 🌙
+      </div>
+      <div class="cdiv"></div>
+      <div class="cemoji">🍓 🎂 🕯️</div>
+      <div class="swipe-hint">
+        <span class="sarrow">←</span> geser untuk baca surat <span class="sarrow">←</span>
+      </div>
+    </div>
+
+    <!-- LETTER -->
+    <div class="letter-panel">
+      <div class="lcard">
+        <div class="ldeco">✦ ✦ ✦ ✦ ✦</div>
+        <span class="lto">Kepada Yth. Kanjeng Ratu Dila,</span>
+        <p class="lbody">
+          Wahai kanjeng ratu dila yang cantik nan rupawan 😎,<br><br>
+          izinkan saya daffa mengucapkan selamat ulang tahun yang ke empat belas 1⃣4⃣ wahai dila.<br><br>
+          Semoga ratu ini menjadi anak yang sholehah, dan memiliki suami idaman (guwa tuh 😎).<br><br>
+          Semoga ratu dila ini diberikan umur yang panjang serta di berkahi hidup nya (eaa).<br><br>
+          Dan juga, memiliki suami 8 butir/ekor/biji yang ganteng kek guwa.<br><br>
+          Semoga ulang tahun ini menjadi pintu keberkahan untuk hidup mu dan orang di sekitar yuu (termasuk guwa 😎).<br><br>
+          Biarlah kanjeng ratu dila ini bersinar seperti bintang bintang di langit. Ku harap, kanjeng ratu dila ini menjadi alasan keberkahan orang orang di sekitar nya.<br><br>
+          Semoga tahun ini menjadi berkah dan baik untuk kanjeng ratu dila yang cantik nan jelita ini.<br><br>
+          Maafkanlah daffa ini karna saya masih manusia yang memiliki kesalahan. Jika menurut kanjeng ratu dila yang cantik nan jelita ini, word word yang saya buat ini dengan sepenuh hati dan pikiran yang dangkal ini tidak berkesan di hati dila ini, maka maafkan lah daffa yang ceroboh ini.<br><br>
+          Terima kasih telah membaca surat ucapan ini, semoga kanjeng ratu dila yang cantik nan jelita ini semakin baik dan sekian dan terimakasih. 🌸
+        </p>
+        <div class="ldeco">🌸 ✦ 🌸 ✦ 🌸</div>
+        <span class="lsign">— Dari Daffa, dengan sepenuh hati 💛</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── go between pages ──
+function show(from,to,cb){
+  const f=document.getElementById(from),t=document.getElementById(to);
+  f.classList.add('off');
+  setTimeout(()=>{
+    f.classList.add('gone');
+    t.classList.remove('gone');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      t.classList.remove('off');
+      if(cb)cb();
+    }));
+  },650);
+}
+
+// ── confetti ──
+const BC=['#f5c842','#f472b6','#a78bfa','#5ecbf5','#ff9f6b','#ff6b9d','#a0f0b8','#fff'];
+function burst(n){
+  const w=document.getElementById('burst');
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');
+    b.className='bit';
+    const sz=4+Math.random()*12;
+    b.style.cssText=`width:${sz}px;height:${sz}px;background:${BC[Math.floor(Math.random()*BC.length)]};border-radius:${Math.random()>.5?'50%':'2px'};left:${10+Math.random()*80}%;top:${10+Math.random()*80}%;--y:${-60-Math.random()*130}px;--x:${(Math.random()-.5)*160}px;--sx:${(Math.random()-.5)*200}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*0.45}s;`;
+    w.appendChild(b);
+    setTimeout(()=>b.remove(),2800);
+  }
+}
+
+// ── PAGE 1 → 2 ──
+function start(){
+  document.getElementById('capBtn').style.pointerEvents='none';
+  document.getElementById('capTxt').classList.add('bye');
+  setTimeout(()=>{ show('p1','p2',buildRing); }, 600);
+}
+
+// ── BUILD RING CANDLES ──
+const RING=10;
+const CC=['ra','rb2','rc2','rd','re'];
+function buildRing(){
+  const ring=document.getElementById('cring');
+  ring.innerHTML='';
+  for(let i=0;i<RING;i++){
+    const ang=((360/RING)*i - 90)*(Math.PI/180);
+    const cx=115+88*Math.cos(ang), cy=115+88*Math.sin(ang);
+    const d=document.createElement('div');
+    d.className=`rc ${CC[i%5]}`;
+    d.id='rc'+i;
+    d.style.cssText=`left:${cx-5}px;top:${cy-54}px;position:absolute;`;
+    d.innerHTML=`<div class="rfl" id="rf${i}" style="animation-duration:${0.25+Math.random()*0.18}s;animation-delay:${Math.random()*0.2}s;"></div><div class="rwk"></div><div class="rb"></div>`;
+    ring.appendChild(d);
+  }
+}
+
+// ── BLOW ──
+function blow(){
+  const btn=document.getElementById('blowBtn');
+  btn.disabled=true;
+  let i=0;
+  const iv=setInterval(()=>{
+    if(i<RING){
+      document.getElementById('rf'+i).classList.add('x');
+      i++;
+    } else {
+      clearInterval(iv);
+      setTimeout(()=>{
+        document.getElementById('nf0').classList.add('x');
+        setTimeout(()=>{
+          document.getElementById('nf1').classList.add('x');
+          // go dark
+          setTimeout(()=>{
+            show('p2','p3',()=>{
+              setTimeout(()=>document.getElementById('lampBtn').classList.add('vis'),300);
+            });
+          },700);
+        },450);
+      },250);
+    }
+  },110);
+}
+
+// ── LIGHT ON ──
+function lightOn(){
+  burst(90);
+  show('p3','p4',setupSwipe);
+}
+
+// ── SWIPE ──
+function setupSwipe(){
+  const slider=document.getElementById('slider');
+  let sx=null, done=false;
+
+  function ts(e){ sx=e.touches?e.touches[0].clientX:e.clientX; }
+  function tm(e){
+    if(sx===null||done)return;
+    const dx=(e.touches?e.touches[0].clientX:e.clientX)-sx;
+    if(dx<-45){
+      done=true;
+      slider.style.transform='translateX(-100vw)';
+      burst(40);
+    }
+  }
+  function te(){ sx=null; }
+
+  document.getElementById('p4').addEventListener('touchstart',ts,{passive:true});
+  document.getElementById('p4').addEventListener('touchmove',tm,{passive:true});
+  document.getElementById('p4').addEventListener('touchend',te);
+  document.getElementById('p4').addEventListener('mousedown',ts);
+  document.getElementById('p4').addEventListener('mousemove',tm);
+  document.getElementById('p4').addEventListener('mouseup',te);
+}
+</script>
+</body>
+</html>
